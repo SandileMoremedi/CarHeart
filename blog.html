@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Project Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro+Titling&family=Domine:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <a href="index.html" class="brand">
+        <span class="brand-mark"></span>
+        <span>Project Name</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="blog">
+      <div class="overline">The Journal &nbsp;·&nbsp; Issue One pending</div>
+      <h1 class="page-title">First words,<br><em>soon.</em></h1>
+      <p class="lede">
+        Notes on engineering craft, design choices, and the long road
+        between code and cars. The first piece is being written.
+      </p>
+
+      <div class="countdown-target">
+        Opens <span class="accent">·</span> 1 June
+      </div>
+
+      <div class="countdown" id="countdown">
+        <div class="countdown-cell">
+          <div class="countdown-num" id="cd-days">00</div>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-cell">
+          <div class="countdown-num" id="cd-hours">00</div>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-cell">
+          <div class="countdown-num" id="cd-mins">00</div>
+          <div class="countdown-label">Minutes</div>
+        </div>
+        <div class="countdown-cell">
+          <div class="countdown-num" id="cd-secs">00</div>
+          <div class="countdown-label">Seconds</div>
+        </div>
+      </div>
+
+      <a href="contact.html" class="cta-secondary">Get notified — say hello</a>
+    </section>
+
+    <div class="footer-marker">
+      <span>MMXXVI</span>
+      <span>Blog <span class="dot"></span> Edition One</span>
+      <span>Page 05 / 05</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Target: 1 June 2026, midnight local time.
+      // To change the year, edit the date string below.
+      var target = new Date('2026-06-01T00:00:00').getTime();
+
+      var elDays   = document.getElementById('cd-days');
+      var elHours  = document.getElementById('cd-hours');
+      var elMins   = document.getElementById('cd-mins');
+      var elSecs   = document.getElementById('cd-secs');
+      var elCount  = document.getElementById('countdown');
+
+      function setNum(el, n) {
+        var padded = String(n).padStart(2, '0');
+        if (el.textContent !== padded) {
+          el.textContent = padded;
+          el.classList.remove('flip');
+          // force reflow so the animation restarts
+          void el.offsetWidth;
+          el.classList.add('flip');
+        }
+      }
+
+      function update() {
+        var diff = target - Date.now();
+
+        if (diff <= 0) {
+          elCount.innerHTML = '<div class="launched-message">The journal has opened.</div>';
+          return false;
+        }
+
+        var days  = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff / 3600000) % 24);
+        var mins  = Math.floor((diff / 60000) % 60);
+        var secs  = Math.floor((diff / 1000) % 60);
+
+        setNum(elDays, days);
+        setNum(elHours, hours);
+        setNum(elMins, mins);
+        setNum(elSecs, secs);
+        return true;
+      }
+
+      if (update()) {
+        var timer = setInterval(function () {
+          if (!update()) clearInterval(timer);
+        }, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>
